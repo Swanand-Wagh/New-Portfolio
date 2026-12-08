@@ -1,6 +1,3 @@
-import AnimateCounter from '@/common/components/elements/AnimateCounter';
-import Card from '@/common/components/elements/Card';
-
 interface ContributionOverviewProps {
   data: {
     totalContributions: number;
@@ -49,27 +46,17 @@ const ContributionOverview = ({ data }: ContributionOverviewProps) => {
   ];
 
   return (
-    <div className='grid grid-cols-2 gap-3 sm:grid-cols-4'>
+    <dl className='activity-stats'>
       {stats.map((stat) => (
-        <Card
-          key={stat.label}
-          className='flex flex-col rounded-xl border border-neutral-200 px-4 py-3 dark:border-neutral-800'
-        >
-          <span className='text-xs text-neutral-500 dark:text-neutral-500'>
-            {stat.label}
-          </span>
-          <div className='flex items-baseline gap-1'>
-            <AnimateCounter
-              className='text-xl font-semibold text-green-600'
-              total={stat.value}
-            />
-            {stat.suffix && (
-              <span className='text-xs text-neutral-500'>{stat.suffix}</span>
-            )}
-          </div>
-        </Card>
+        <div key={stat.label}>
+          <dt>{stat.label}</dt>
+          <dd>
+            {stat.value.toLocaleString('en-US')}
+            {stat.suffix && <small>{stat.suffix}</small>}
+          </dd>
+        </div>
       ))}
-    </div>
+    </dl>
   );
 };
 

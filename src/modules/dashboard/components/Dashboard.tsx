@@ -1,8 +1,6 @@
-import { GoGitCommit as ContribIcon } from 'react-icons/go';
+import { FiArrowUpRight } from 'react-icons/fi';
 import useSWR from 'swr';
 
-import SectionHeading from '@/common/components/elements/SectionHeading';
-import SectionSubHeading from '@/common/components/elements/SectionSubHeading';
 import { fetcher } from '@/services/fetcher';
 
 import ContributionCalendar from './ContributionCalendar';
@@ -20,15 +18,19 @@ const Dashboard = () => {
   return (
     <div className='space-y-10'>
       <section className='space-y-5'>
-        <div className='space-y-2'>
-          <SectionHeading title='Contributions' icon={<ContribIcon />} />
-          <SectionSubHeading>
-            <p className='text-sm text-neutral-600 dark:text-neutral-400'>
-              My contributions from last year on GitHub.
-            </p>
-          </SectionSubHeading>
-        </div>
-
+        <header className='section-heading activity-heading'>
+          <h2>
+            Contribution <em>calendar</em>
+          </h2>
+          <a
+            className='text-link'
+            href='https://github.com/Swanand-Wagh'
+            target='_blank'
+            rel='noreferrer'
+          >
+            GitHub profile <FiArrowUpRight />
+          </a>
+        </header>
         {isLoading ? (
           <LoadingSkeleton />
         ) : contributionCalendar ? (

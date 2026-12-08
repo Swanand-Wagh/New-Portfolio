@@ -1,21 +1,23 @@
-import { NextPage } from 'next';
+import { GetStaticProps } from 'next';
 import { NextSeo } from 'next-seo';
 
-import Container from '@/common/components/elements/Container';
+import { BlogItemProps } from '@/common/types/blog';
 import Home from '@/modules/home';
+import { getAllBlogs } from '@/services/blog';
 
-const HomePage: NextPage = () => {
+interface Props {
+  blogs: BlogItemProps[];
+}
+
+export default function HomePage({ blogs }: Props) {
   return (
     <>
-      <NextSeo
-        title='Home'
-        description='Software Engineer building bold, ambitious products. Explore my projects, career, and contributions.'
-      />
-      <Container>
-        <Home />
-      </Container>
+      <NextSeo title='Swanand Wagh' titleTemplate='%s | Engineer & Founder' />
+      <Home blogs={blogs} />
     </>
   );
-};
+}
 
-export default HomePage;
+export const getStaticProps: GetStaticProps<Props> = async () => ({
+  props: { blogs: getAllBlogs().slice(0, 3) },
+});

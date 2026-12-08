@@ -98,5 +98,21 @@ export const getGithubUser = async (type: string): Promise<GithubResult> => {
   }
 
   const { username, token } = account;
-  return await fetchGithubData(username, token);
+  // Local previews can use the same public contribution calendar without a GitHub token.
+  if (process.env.NODE_ENV === 'development' && !token && type === 'personal') {
+    try {
+      const { data } = await axios.get(
+        'https://www.swanandwagh.me/api/github?type=personal',
+        { timeout: 5000 },
+      );
+      return { status: 200, data };
+    } catch {
+      return {
+        status: 502,
+        data: {},
+        error: 'Public contribution calendar unavailable',
+      };
+    }
+  }
+  return fetchGithubData(username, token);
 };

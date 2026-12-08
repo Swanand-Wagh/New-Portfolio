@@ -5,9 +5,8 @@ import Container from '@/common/components/elements/Container';
 import PageHeading from '@/common/components/elements/PageHeading';
 import Dashboard from '@/modules/dashboard';
 
-const PAGE_TITLE = 'Dashboard';
-const PAGE_DESCRIPTION =
-  'My personal dashboard, built with Next.js API routes deployed as serverless functions.';
+const PAGE_TITLE = 'Activity';
+const PAGE_DESCRIPTION = 'My contributions on GitHub over the past year.';
 
 const DashboardPage: NextPage = () => {
   return (

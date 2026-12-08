@@ -7,7 +7,6 @@ import 'tailwindcss/tailwind.css';
 import '@/common/styles/globals.css';
 
 import Layout from '@/common/components/layouts';
-import { firaCode, jakartaSans, soraSans } from '@/common/styles/fonts';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://swanandwagh.me';
 
@@ -19,20 +18,10 @@ const ProgressBar = dynamic(
 const App = ({ Component, pageProps }: AppProps) => {
   return (
     <>
-      <style jsx global>
-        {`
-          html {
-            --jakartaSans-font: ${jakartaSans.style.fontFamily};
-            --soraSans-font: ${soraSans.style.fontFamily};
-            --firaCode-font: ${firaCode.style.fontFamily};
-          }
-        `}
-      </style>
-
       <DefaultSeo
         defaultTitle='Swanand Wagh - Software Engineer'
         titleTemplate='%s - Swanand Wagh'
-        description='Software Engineer building bold, ambitious products. Portfolio showcasing projects, career, and contributions.'
+        description='Swanand Wagh builds voice agents at Stuut and writes about engineering, startups, and ambition.'
         canonical={SITE_URL}
         openGraph={{
           type: 'website',
@@ -41,7 +30,7 @@ const App = ({ Component, pageProps }: AppProps) => {
           siteName: 'Swanand Wagh',
           title: 'Swanand Wagh - Software Engineer',
           description:
-            'Software Engineer building bold, ambitious products. Portfolio showcasing projects, career, and contributions.',
+            'Swanand Wagh builds voice agents at Stuut and writes about engineering, startups, and ambition.',
           images: [
             {
               url: `${SITE_URL}/images/swanand.png`,
@@ -55,12 +44,10 @@ const App = ({ Component, pageProps }: AppProps) => {
           handle: '@swanandwagh1208',
           cardType: 'summary',
         }}
-        additionalMetaTags={[
-          { name: 'author', content: 'Swanand Wagh' },
-        ]}
+        additionalMetaTags={[{ name: 'author', content: 'Swanand Wagh' }]}
       />
 
-      <ThemeProvider attribute='class' defaultTheme='dark'>
+      <ThemeProvider attribute='class' defaultTheme='light'>
         <Layout>
           <ProgressBar />
           <Component {...pageProps} />

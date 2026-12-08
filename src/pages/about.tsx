@@ -5,9 +5,9 @@ import Container from '@/common/components/elements/Container';
 import PageHeading from '@/common/components/elements/PageHeading';
 import About from '@/modules/about';
 
-const PAGE_TITLE = 'About';
+const PAGE_TITLE = 'About me';
 const PAGE_DESCRIPTION =
-  'A short story of me, not important but seems better than nothing.';
+  'From starting a company with friends in Pune to building voice agents in San Francisco.';
 
 const AboutPage: NextPage = () => {
   return (

@@ -1,12 +1,7 @@
-import { differenceInMonths, differenceInYears, format } from 'date-fns';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useState } from 'react';
-import { BsBuildings as CompanyIcon } from 'react-icons/bs';
-import { HiChevronRight } from 'react-icons/hi';
-
-import Card from '@/common/components/elements/Card';
-import Image from '@/common/components/elements/Image';
-import cn from '@/common/libs/cn';
+import { differenceInMonths, format, parseISO } from 'date-fns';
+import Image from 'next/image';
+import { useId, useState } from 'react';
+import { FiArrowUpRight, FiChevronDown } from 'react-icons/fi';
 import { CareerProps } from '@/common/types/careers';
 
 const CareerCard = ({
@@ -21,120 +16,69 @@ const CareerCard = ({
   type,
   responsibilities,
 }: CareerProps) => {
-  const [isShowResponsibility, setIsShowResponsibility] =
-    useState<boolean>(false);
-
-  const parseDate = (date: string) => {
-    const [year, month] = date.split('-').map(Number);
-    return new Date(year, month - 1);
-  };
-
-  const startDateFormatted = format(parseDate(start_date), 'MMM yyyy');
-  const endDateFormatted = end_date
-    ? format(parseDate(end_date), 'MMM yyyy')
-    : 'Present';
-
-  const endDateParsed = end_date ? parseDate(end_date) : new Date();
-
-  const durationYears = differenceInYears(endDateParsed, parseDate(start_date));
-  const durationMonths =
-    (differenceInMonths(endDateParsed, parseDate(start_date)) % 12) + 1;
-
-  const durationText = `${
-    durationYears > 0
-      ? `${durationYears} Year${durationYears > 1 ? 's' : ''}, `
-      : ''
-  }${durationMonths} Month${durationMonths > 1 ? 's' : ''}`;
-
+  const [expanded, setExpanded] = useState(false);
+  const id = useId();
+  const start = parseISO(start_date);
+  const end = end_date ? parseISO(end_date) : new Date();
+  const totalMonths = differenceInMonths(end, start) + 1;
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const duration = [years ? `${years} yr` : '', months ? `${months} mo` : '']
+    .filter(Boolean)
+    .join(' ');
   return (
-    <Card className='flex flex-col md:flex-row items-center md:items-start gap-5 border border-neutral-300 px-6 py-4 dark:border-neutral-900'>
-      <div className='mt-1.5 w-fit'>
-        {logo ? (
-          <Image
-            src={logo}
-            width={55}
-            height={55}
-            alt={company}
-            className='h-14 w-14 rounded hover:scale-110 '
-          />
-        ) : (
-          <CompanyIcon size={50} />
+    <article className='history-row'>
+      {logo && (
+        <Image
+          className='history-logo'
+          src={logo}
+          alt=''
+          width={48}
+          height={48}
+          sizes='48px'
+        />
+      )}
+      <div>
+        <h3>{company}</h3>
+        <p>
+          {position} <span className='history-muted'>· {location}</span>
+        </p>
+        <p className='meta'>
+          {format(start, 'MMM yyyy')} –{' '}
+          {end_date ? format(end, 'MMM yyyy') : 'Present'} · {duration} · {type}{' '}
+          · {location_type}
+        </p>
+        {!!responsibilities?.length && (
+          <>
+            <button
+              className='history-details'
+              type='button'
+              aria-expanded={expanded}
+              aria-controls={id}
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded ? 'Hide' : 'Show'} Responsibilities <FiChevronDown />
+            </button>
+            <ul className='responsibilities' id={id} hidden={!expanded}>
+              {responsibilities.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </>
         )}
       </div>
-      <div className='w-4/5 space-y-3'>
-        <div className='space-y-1'>
-          <h6>{position}</h6>
-          <div className='space-y-1 text-sm text-neutral-600 dark:text-neutral-400'>
-            <div className='flex flex-col gap-1 md:flex-row md:items-center md:gap-2'>
-              <a
-                href={link || '#'}
-                target='_blank'
-                data-umami-event={`Click Career Company Name: ${company}`}
-              >
-                <span className='cursor-pointer underline-offset-2 hover:text-dark hover:underline hover:dark:text-white'>
-                  {company}
-                </span>
-              </a>
-              <span className='hidden text-neutral-300 dark:text-neutral-700 lg:block'>
-                •
-              </span>
-              <span>{location}</span>
-            </div>
-            <div className='flex flex-col gap-2 md:flex-row md:text-[13px]'>
-              <div className='flex gap-1'>
-                <span>
-                  {startDateFormatted} - {endDateFormatted}
-                </span>
-              </div>
-              <span className='hidden text-neutral-300 dark:text-neutral-700 lg:block'>
-                •
-              </span>
-              <span className='text-neutral-500 dark:text-neutral-500'>
-                {durationText}
-              </span>
-              <span className='hidden text-neutral-300 dark:text-neutral-700 lg:block'>
-                •
-              </span>
-              <span>{type}</span>
-              <span className='hidden text-neutral-300 dark:text-neutral-700 lg:block'>
-                •
-              </span>
-              <span>{location_type}</span>
-            </div>
-          </div>
-        </div>
-        <button
-          onClick={() => setIsShowResponsibility(!isShowResponsibility)}
-          className='-ml-1 mt-5 flex items-center gap-1 text-sm text-neutral-500'
+      {link && link !== '#' && (
+        <a
+          className='history-link'
+          aria-label={`Visit ${company}`}
+          href={link}
+          target='_blank'
+          rel='noreferrer'
         >
-          <HiChevronRight
-            size={18}
-            className={cn({
-              'rotate-90 transition-all duration-300': isShowResponsibility,
-            })}
-          />
-          {isShowResponsibility ? 'Hide' : 'Show'} Responsibilities
-        </button>
-        <AnimatePresence>
-          {isShowResponsibility && (
-            <motion.ul
-              className='ml-5 list-disc space-y-1 pb-2 text-sm leading-normal text-neutral-600 dark:text-neutral-400'
-              initial={{ y: -20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -20, opacity: 0 }}
-              transition={{ duration: 0.3, ease: 'easeInOut' }}
-            >
-              {responsibilities?.map((item) => (
-                <motion.li key={item} layout>
-                  {item}
-                </motion.li>
-              ))}
-            </motion.ul>
-          )}
-        </AnimatePresence>
-      </div>
-    </Card>
+          <FiArrowUpRight />
+        </a>
+      )}
+    </article>
   );
 };
-
 export default CareerCard;

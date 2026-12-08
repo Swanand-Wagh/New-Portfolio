@@ -7,9 +7,9 @@ import { BlogItemProps } from '@/common/types/blog';
 import BlogList from '@/modules/blog';
 import { getAllBlogs } from '@/services/blog';
 
-const PAGE_TITLE = 'Blogs';
+const PAGE_TITLE = 'Writing';
 const PAGE_DESCRIPTION =
-  'Thoughts, notes and things I have learned while building software.';
+  'Personal essays on work, ambition, and the decisions that shaped me.';
 
 interface BlogPageProps {
   blogs: BlogItemProps[];
@@ -21,7 +21,8 @@ const BlogPage: NextPage<BlogPageProps> = ({ blogs }) => {
       <NextSeo title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
       <Container>
         <PageHeading title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
-        <BlogList blogs={blogs} />
+        <h2 className='sr-only'>Essays</h2>
+        <BlogList blogs={blogs} prioritizeFirst />
       </Container>
     </>
   );

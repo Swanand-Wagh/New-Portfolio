@@ -1,15 +1,10 @@
 import { Head, Html, Main, NextScript } from 'next/document';
 
-import { firaCode, jakartaSans, soraSans } from '@/common/styles/fonts';
-
 export default function Document() {
   return (
-    <Html
-      lang='en'
-      className={`${jakartaSans.variable} ${soraSans.variable} ${firaCode.variable}`}
-    >
+    <Html lang='en'>
       <Head>
-        <meta name='theme-color' content='#1a1a1a' />
+        <meta name='theme-color' content='#f7f6f1' />
         <link
           rel='apple-touch-icon'
           sizes='180x180'

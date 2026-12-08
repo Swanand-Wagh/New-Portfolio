@@ -12,7 +12,9 @@ export const CAREERS: CareerProps[] = [
     end_date: null,
     industry: 'ai-finance',
     link: 'https://stuut.ai/',
-    responsibilities: [], // JUST STARTED WORKING HERE TODAY, NO RESPONSIBILITIES YET
+    responsibilities: [
+      'Build voice agents that resolve invoice issues and internal tools for the marketing team.',
+    ],
   },
   {
     position: 'SWE',

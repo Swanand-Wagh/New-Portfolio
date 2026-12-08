@@ -1,46 +1,46 @@
-import { motion } from 'framer-motion';
-import InfiniteScroll from 'react-infinite-scroll-component';
-
-import EmptyState from '@/common/components/elements/EmptyState';
-import { ProjectsProps } from '@/common/types/projects';
-
+import { useState } from 'react';
+import { ProjectItemProps } from '@/common/types/projects';
 import ProjectCard from './ProjectCard';
 
-interface ProjectsComponentProps {
-  projects: ProjectsProps['projects'];
-  loadMore: () => void;
-  hasMore: boolean;
-}
+const categories = [
+  'All',
+  'Products',
+  'Research',
+  'Websites',
+  'Games',
+] as const;
 
-const Projects = ({ projects, loadMore, hasMore }: ProjectsComponentProps) => {
-  const filteredProjects = projects.filter((project) => project?.is_show);
-
-  if (filteredProjects.length === 0) {
-    return <EmptyState message='No Data' />;
-  }
-
+const Projects = ({ projects }: { projects: ProjectItemProps[] }) => {
+  const [category, setCategory] = useState<(typeof categories)[number]>('All');
+  const shown = projects.filter(
+    (p) => p.is_show && (category === 'All' || p.category === category),
+  );
   return (
-    <InfiniteScroll
-      dataLength={filteredProjects.length}
-      next={loadMore}
-      hasMore={hasMore}
-      loader={<h4>Loading...</h4>}
-      style={{ overflow: 'hidden' }}
-    >
-      <div className='grid sm:grid-cols-2 gap-5 pt-2 px-1'>
-        {filteredProjects.map((project, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3, delay: index * 0.1 }}
-          >
-            <ProjectCard {...project} />
-          </motion.div>
+    <>
+      <div className='filter-bar'>
+        <div className='filter-options' role='group' aria-label='Filter work'>
+          {categories.map((item) => (
+            <button
+              key={item}
+              type='button'
+              aria-pressed={category === item}
+              onClick={() => setCategory(item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+        <span className='item-count' aria-live='polite'>
+          {shown.length} {shown.length === 1 ? 'project' : 'projects'}
+        </span>
+      </div>
+      <h2 className='sr-only'>Projects</h2>
+      <div className='project-grid'>
+        {shown.map((project, index) => (
+          <ProjectCard key={project.slug} {...project} priority={index === 0} />
         ))}
       </div>
-    </InfiniteScroll>
+    </>
   );
 };
-
 export default Projects;

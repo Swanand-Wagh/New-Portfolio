@@ -1,10 +1,76 @@
-import { ProjectsProps, ProjectItemProps } from '../types/projects';
+import { ProjectsProps } from '../types/projects';
 
 export const PROJECTSLIST: ProjectsProps = {
   projects: [
     {
+      title: 'Stuut',
+      slug: 'stuut',
+      category: 'Products',
+      description:
+        'I build voice agents that help finance teams resolve invoice issues. I also build tools for our marketing team.',
+      image: '/images/editorial/stuut-wave.webp',
+      cover: '/images/editorial/stuut-wave.webp',
+      study: {
+        role: 'Software engineer',
+        sections: [
+          {
+            title: 'Voice agents for finance',
+            body: 'At Stuut, I work on voice agents that help resolve invoice issues. It’s the engineering work I joined the team to do in June.',
+          },
+          {
+            title: 'Building for the team next to mine',
+            body: 'I pitched a competitor insights bot to our head of marketing. Two weeks later she had a version to test. That first tool turned into six or seven projects, and the marketing team now brings me requests every week.',
+          },
+        ],
+        essay: { title: 'What More?', href: '/blogs/what-more' },
+      },
+      link_demo: 'https://www.stuut.ai/',
+      stacks: ['Voice AI', 'Finance'],
+      is_show: true,
+      is_featured: true,
+      updated_at: new Date('2026-06-01'),
+    },
+    {
+      title: 'Entomon Institute',
+      slug: 'entomon',
+      category: 'Websites',
+      cover: '/images/editorial/entomon-cover.webp',
+      study: {
+        role: 'Web development',
+        sections: [
+          {
+            title: 'A home for the institute',
+            body: 'The Entomon Institute of Invertebrate Zoology needs one place to publish field stories, offer courses, and share upcoming events. The site brings its blog, learning platform, and event management together.',
+          },
+          {
+            title: 'Making the events page lighter',
+            body: 'Event images were travelling inside the page itself. Serving the photos separately let the browser reuse them and let the CDN serve a much smaller page on repeat visits.',
+          },
+        ],
+      },
+      description:
+        'Field stories, courses, and events in one place for the Entomon Institute of Invertebrate Zoology.',
+      image: '/images/projects/entomon.png',
+      link_demo: 'https://www.entomoninstitute.com/',
+      link_github: 'https://github.com/Swanand-Wagh/Entomon',
+      stacks: [
+        'Next.js',
+        'TypeScript',
+        'MongoDB',
+        'AuthJS',
+        'TailwindCSS',
+        'ShadCN',
+        'Docker',
+      ],
+      content: '',
+      is_show: true,
+      is_featured: true,
+      updated_at: new Date(),
+    },
+    {
       title: 'Socraitive - Smart AI Therapist',
       slug: 'socraitive',
+      category: 'Research',
       description:
         'AI Therapy System having voice activity detection (VAD) for personalized care and seamless conversations.',
       image: '/images/projects/socraitive.png',
@@ -24,13 +90,25 @@ export const PROJECTSLIST: ProjectsProps = {
       updated_at: new Date(),
     },
     {
-      title: 'Greenie - BGV Startup',
+      title: 'Greenie',
       slug: 'greenie',
+      category: 'Products',
       description:
-        'Background Verification System for Aadhar Card, Permanent Address, PAN, Driving Licence, Work Experience, etc.',
+        'A background verification platform for identity documents, addresses, and work history.',
       image: '/images/projects/greenie.jpg',
-      link_demo: 'https://greenie.one/',
-      link_github: '#',
+      study: {
+        role: 'Startup founder',
+        sections: [
+          {
+            title: 'Making background checks simpler',
+            body: 'We built Greenie to help people verify identity documents, addresses, and work experience. More than 4,000 people used the platform.',
+          },
+          {
+            title: 'What I worked on',
+            body: 'I worked on the engineering side. We used Next.js and TypeScript for the interface, Node.js and MongoDB behind it, and Azure for deployment.',
+          },
+        ],
+      },
       stacks: [
         'Next.js',
         'Node.js',
@@ -48,30 +126,9 @@ export const PROJECTSLIST: ProjectsProps = {
       updated_at: new Date(),
     },
     {
-      title: 'Entomon Institute Website',
-      slug: 'entomon-insititute-website',
-      description:
-        'Website for the Entomon Institute of Invertebrate Zoology having Blog CMS, Course LMS & Event Management features.',
-      image: '/images/projects/entomon.png',
-      link_demo: 'https://entomoninstitute.com/',
-      link_github: 'https://github.com/Swanand-Wagh/Entomon',
-      stacks: [
-        'Next.js',
-        'TypeScript',
-        'MongoDB',
-        'AuthJS',
-        'TailwindCSS',
-        'ShadCN',
-        'Docker',
-      ],
-      content: '',
-      is_show: true,
-      is_featured: true,
-      updated_at: new Date(),
-    },
-    {
       title: '3D Tower Builder',
       slug: '3d-tower-builder',
+      category: 'Games',
       description:
         'The game typically involves stacking blocks over each other, aiming to create the tallest tower possible without it collapsing.',
       image: '/images/projects/towerbuilder.jpg',
@@ -86,10 +143,10 @@ export const PROJECTSLIST: ProjectsProps = {
     {
       title: 'Shot Boundary Detection System',
       slug: 'shot-boundary-detection-system',
+      category: 'Research',
       description:
         'Shot Boundary Detection System using Twin-comparison based approach, detecting cuts and gradual transitions in a video.',
       image: '/images/projects/shotboundarysystem.jpg',
-      link_demo: 'https://shot-boundary-system.vercel.app/',
       link_github: 'https://github.com/Swanand-Wagh/Shot-Boundary-System',
       stacks: ['React.js', 'JavaScript', 'Python', 'CSS', 'HTML5'],
       content: '',
@@ -100,10 +157,10 @@ export const PROJECTSLIST: ProjectsProps = {
     {
       title: 'Image Retrieval System',
       slug: 'cbirs',
+      category: 'Research',
       description:
         'The system retrieves images using the Relevance Feedback, Color Code, and Intensity algorithms.',
       image: '/images/projects/cbir.jpg',
-      link_demo: 'https://alias-image-retrieval.vercel.app/',
       link_github: 'https://github.com/Swanand-Wagh/Image-Retrieval-System',
       stacks: ['React.js', 'JavaScript', 'CSS', 'HTML5'],
       content: '',
@@ -114,10 +171,10 @@ export const PROJECTSLIST: ProjectsProps = {
     {
       title: 'Charity DAO',
       slug: 'project-2',
+      category: 'Products',
       description:
         'Blockchain based Fundraising System to enhance security & transparency for NGOs and volunteers.',
       image: '/images/projects/charitydao.jpg',
-      link_demo: 'https://alias-charity-dao.vercel.app/',
       link_github: 'https://github.com/Swanand-Wagh/Alias-Charity-DAO',
       stacks: ['React.js', 'JavaScript', 'Solidity', 'IPFS', 'CSS', 'HTML5'],
       content: '',
@@ -128,6 +185,7 @@ export const PROJECTSLIST: ProjectsProps = {
     {
       title: 'Covid Tracker',
       slug: 'covid-tracker',
+      category: 'Websites',
       description:
         'A covid19 cases tracking web-app built using ReactJs. Disease.sh api used to fetch real-time data',
       image: '/images/projects/covidtracker.jpg',

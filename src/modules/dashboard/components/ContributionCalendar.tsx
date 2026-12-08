@@ -72,7 +72,12 @@ const ContributionCalendar = ({ data }: ContributionCalendarProps) => {
 
   return (
     <div className='animate-fade-in space-y-2'>
-      <div className='overflow-x-auto'>
+      <div
+        className='overflow-x-auto'
+        role='region'
+        aria-label='Daily GitHub contributions'
+        tabIndex={0}
+      >
         <div className='inline-flex flex-col gap-1'>
           {/* No gap here: each label is already exactly totalWeeks * the 13px
               column pitch (10px cell + 3px gap). Adding a flex gap on top
@@ -82,7 +87,7 @@ const ContributionCalendar = ({ data }: ContributionCalendarProps) => {
             {monthLabels.map((name, i) => (
               <span
                 key={i}
-                className='shrink-0 text-[10px] text-neutral-500 dark:text-neutral-400'
+                className='shrink-0 text-[10px] text-[var(--muted)]'
                 style={{
                   width: `${(months[i]?.totalWeeks || 4) * 13}px`,
                 }}
@@ -108,7 +113,7 @@ const ContributionCalendar = ({ data }: ContributionCalendarProps) => {
         </div>
       </div>
 
-      <div className='flex items-center gap-2 text-[10px] text-neutral-500 dark:text-neutral-400'>
+      <div className='flex items-center gap-2 text-[10px] text-[var(--muted)]'>
         <span>Less</span>
         {LEVELS.map((cls, i) => (
           <div key={i} className={`h-[10px] w-[10px] rounded-[2px] ${cls}`} />

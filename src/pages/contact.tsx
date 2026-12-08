@@ -5,9 +5,9 @@ import Container from '@/common/components/elements/Container';
 import PageHeading from '@/common/components/elements/PageHeading';
 import Contact from '@/modules/contact';
 
-const PAGE_TITLE = 'Contact';
+const PAGE_TITLE = 'Get in touch';
 const PAGE_DESCRIPTION =
-  "Feel free to get in touch and let's have a discussion about how we can work together.";
+  'Have something you want to build together? I’d love to hear from you.';
 
 const ContactPage: NextPage = () => {
   return (
