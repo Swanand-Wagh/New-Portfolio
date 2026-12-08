@@ -1421,10 +1421,16 @@ button {
   aspect-ratio: 1;
   border-radius: 2px;
 }
-.resume-document {
+.resume-preview {
   display: block;
+  max-width: 800px;
+}
+.resume-preview img {
+  width: 100%;
+  height: auto;
   border: 1px solid var(--line);
   border-radius: 5px;
+  background: white;
 }
 @media (max-width: 700px) {
   .calendar-chart {

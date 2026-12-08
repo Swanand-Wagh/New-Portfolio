@@ -11,6 +11,14 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'drive.google.com',
+        pathname: '/thumbnail',
+        search: '?id=1QmKc1R3tqQj6dQCj1Wl5QzPb3tO3NDiDg2soOhnLEqc&sz=w800',
+      },
+    ],
   },
   async redirects() {
     return [
