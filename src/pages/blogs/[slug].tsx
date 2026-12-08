@@ -14,7 +14,7 @@ const BlogDetailPage: NextPage<BlogDetailPageProps> = ({ blog }) => {
   return (
     <>
       <NextSeo title={blog.title} description={blog.excerpt} />
-      <Container data-aos='fade-up'>
+      <Container>
         <BlogDetail {...blog} />
       </Container>
     </>

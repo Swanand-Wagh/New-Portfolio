@@ -33,7 +33,7 @@ const BlogList = ({ blogs }: BlogListProps) => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.3, delay: index * 0.1 }}
           >
-            <BlogCard {...blog} />
+            <BlogCard {...blog} priority={index === 0} />
           </motion.div>
         ))}
       </div>

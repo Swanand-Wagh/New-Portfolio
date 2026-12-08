@@ -11,7 +11,7 @@ const HomePage: NextPage = () => {
         title='Home'
         description='Software Engineer building bold, ambitious products. Explore my projects, career, and contributions.'
       />
-      <Container data-aos='fade-up'>
+      <Container>
         <Home />
       </Container>
     </>

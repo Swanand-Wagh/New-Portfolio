@@ -13,7 +13,7 @@ const AboutPage: NextPage = () => {
   return (
     <>
       <NextSeo title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
-      <Container data-aos='fade-up'>
+      <Container>
         <PageHeading title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
         <About />
       </Container>

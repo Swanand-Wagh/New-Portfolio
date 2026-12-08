@@ -13,19 +13,19 @@ export default function Document() {
         <link
           rel='apple-touch-icon'
           sizes='180x180'
-          href='/favicon/swanand.png'
+          href='/favicon/swanand-180.png'
         />
         <link
           rel='icon'
           type='image/png'
           sizes='32x32'
-          href='/favicon/swanand.png'
+          href='/favicon/swanand-32.png'
         />
         <link
           rel='icon'
           type='image/png'
           sizes='16x16'
-          href='/favicon/swanand.png'
+          href='/favicon/swanand-16.png'
         />
       </Head>
       <body>

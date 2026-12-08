@@ -26,7 +26,7 @@ const ProjectsPage: NextPage<ProjectsPageProps> = () => {
   return (
     <>
       <NextSeo title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
-      <Container data-aos='fade-up'>
+      <Container>
         <PageHeading title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
         <Projects
           projects={PROJECTSLIST.projects.slice(0, visibleProjects)}

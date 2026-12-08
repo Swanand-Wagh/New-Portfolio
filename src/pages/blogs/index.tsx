@@ -19,7 +19,7 @@ const BlogPage: NextPage<BlogPageProps> = ({ blogs }) => {
   return (
     <>
       <NextSeo title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
-      <Container data-aos='fade-up'>
+      <Container>
         <PageHeading title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
         <BlogList blogs={blogs} />
       </Container>

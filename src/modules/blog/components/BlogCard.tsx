@@ -23,7 +23,8 @@ const BlogCard = ({
   excerpt,
   reading_time,
   tags,
-}: BlogItemProps) => {
+  priority = false,
+}: BlogItemProps & { priority?: boolean }) => {
   const [isHovered, setIsHovered] = useState<boolean>(false);
 
   const slideDownVariants = {
@@ -43,7 +44,8 @@ const BlogCard = ({
             src={image || DEFAULT_IMAGE}
             alt={title}
             fill={true}
-            sizes='100vw, 100vh'
+            sizes='(max-width: 639px) calc(100vw - 4rem), (max-width: 853px) calc(50vw - 2.625rem), 384px'
+            priority={priority}
             className='h-full w-full transform object-cover object-left transition-transform duration-300 group-hover:scale-105 group-hover:blur-sm'
           />
           <div className='absolute inset-0 bg-gradient-to-b from-black/20 to-black opacity-80 transition-opacity duration-300'></div>
