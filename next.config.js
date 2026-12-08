@@ -15,8 +15,20 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/about',
+        has: [
+          {
+            type: 'query',
+            key: 'tab',
+            value: '(?<section>career|education|resume)',
+          },
+        ],
+        destination: '/about/:section',
+        permanent: true,
+      },
+      {
         source: '/projects/stuut',
-        destination: '/about?tab=career',
+        destination: '/about/career',
         permanent: true,
       },
     ];

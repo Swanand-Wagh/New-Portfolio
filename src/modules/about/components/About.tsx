@@ -7,17 +7,21 @@ import {
 } from 'react-icons/hi';
 
 import { Tabs } from '@/common/components/elements/Tabs';
+import {
+  aboutPath,
+  AboutSection,
+  aboutSections,
+} from '@/common/constant/about-sections';
 
 import CareerList from './CareerList';
 import EducationList from './EducationList';
 import Resume from './Resume';
 import Story from './Story';
 
-const About = () => {
+const About = ({ section }: { section: AboutSection }) => {
   const router = useRouter();
   const tabs = [
     {
-      name: 'intro',
       label: (
         <TabLabel>
           <AboutIcon size={17} /> Intro
@@ -26,7 +30,6 @@ const About = () => {
       children: <Story />,
     },
     {
-      name: 'resume',
       label: (
         <TabLabel>
           <ResumeIcon size={17} /> Resume
@@ -35,7 +38,6 @@ const About = () => {
       children: <Resume />,
     },
     {
-      name: 'career',
       label: (
         <TabLabel>
           <CareerIcon size={17} /> Career
@@ -44,7 +46,6 @@ const About = () => {
       children: <CareerList />,
     },
     {
-      name: 'education',
       label: (
         <TabLabel>
           <EducationIcon size={17} /> Education
@@ -53,20 +54,12 @@ const About = () => {
       children: <EducationList />,
     },
   ];
-  const active = Math.max(
-    0,
-    tabs.findIndex((tab) => tab.name === router.query.tab),
-  );
   return (
     <Tabs
       tabs={tabs}
-      active={active}
+      active={aboutSections.indexOf(section)}
       onSelect={(index) => {
-        const query = { ...router.query };
-        if (index === 0) delete query.tab;
-        else query.tab = tabs[index].name;
-        void router.replace({ pathname: '/about', query }, undefined, {
-          shallow: true,
+        void router.replace(aboutPath(aboutSections[index]), undefined, {
           scroll: false,
         });
       }}
