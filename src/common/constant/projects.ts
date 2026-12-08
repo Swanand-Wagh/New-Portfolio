@@ -3,40 +3,13 @@ import { ProjectsProps } from '../types/projects';
 export const PROJECTSLIST: ProjectsProps = {
   projects: [
     {
-      title: 'Stuut',
-      slug: 'stuut',
-      category: 'Products',
-      description:
-        'I build voice agents that help finance teams resolve invoice issues. I also build tools for our marketing team.',
-      image: '/images/editorial/stuut-wave.webp',
-      cover: '/images/editorial/stuut-wave.webp',
-      study: {
-        role: 'Software engineer',
-        sections: [
-          {
-            title: 'Voice agents for finance',
-            body: 'At Stuut, I work on voice agents that help resolve invoice issues. It’s the engineering work I joined the team to do in June.',
-          },
-          {
-            title: 'Building for the team next to mine',
-            body: 'I pitched a competitor insights bot to our head of marketing. Two weeks later she had a version to test. That first tool turned into six or seven projects, and the marketing team now brings me requests every week.',
-          },
-        ],
-        essay: { title: 'What More?', href: '/blogs/what-more' },
-      },
-      link_demo: 'https://www.stuut.ai/',
-      stacks: ['Voice AI', 'Finance'],
-      is_show: true,
-      is_featured: true,
-      updated_at: new Date('2026-06-01'),
-    },
-    {
       title: 'Entomon Institute',
       slug: 'entomon',
       category: 'Websites',
-      cover: '/images/editorial/entomon-cover.webp',
       study: {
         role: 'Web development',
+        image: '/images/editorial/entomon-cover.webp',
+        shareImage: '/images/share/entomon.jpg',
         sections: [
           {
             title: 'A home for the institute',
@@ -50,7 +23,8 @@ export const PROJECTSLIST: ProjectsProps = {
       },
       description:
         'Field stories, courses, and events in one place for the Entomon Institute of Invertebrate Zoology.',
-      image: '/images/projects/entomon.png',
+      image: '/images/projects/covers/entomon.webp',
+      imageLabel: 'Natural sciences',
       link_demo: 'https://www.entomoninstitute.com/',
       link_github: 'https://github.com/Swanand-Wagh/Entomon',
       stacks: [
@@ -68,36 +42,17 @@ export const PROJECTSLIST: ProjectsProps = {
       updated_at: new Date(),
     },
     {
-      title: 'Socraitive - Smart AI Therapist',
-      slug: 'socraitive',
-      category: 'Research',
-      description:
-        'AI Therapy System having voice activity detection (VAD) for personalized care and seamless conversations.',
-      image: '/images/projects/socraitive.png',
-      link_demo: 'https://github.com/Swanand-Wagh/Socraitive',
-      link_github: '#',
-      stacks: [
-        'Next.js',
-        'TypeScript',
-        'OpenAI',
-        'TailwindCSS',
-        'ShadCN',
-        'Docker',
-      ],
-      content: '',
-      is_show: true,
-      is_featured: true,
-      updated_at: new Date(),
-    },
-    {
       title: 'Greenie',
       slug: 'greenie',
       category: 'Products',
       description:
         'A background verification platform for identity documents, addresses, and work history.',
-      image: '/images/projects/greenie.jpg',
+      image: '/images/projects/covers/greenie.webp',
+      imageLabel: 'Identity verification',
       study: {
         role: 'Startup founder',
+        image: '/images/projects/greenie.jpg',
+        shareImage: '/images/share/greenie.jpg',
         sections: [
           {
             title: 'Making background checks simpler',
@@ -126,12 +81,35 @@ export const PROJECTSLIST: ProjectsProps = {
       updated_at: new Date(),
     },
     {
+      title: 'Socraitive - Smart AI Therapist',
+      slug: 'socraitive',
+      category: 'Research',
+      description:
+        'AI Therapy System having voice activity detection (VAD) for personalized care and seamless conversations.',
+      image: '/images/projects/covers/socraitive.webp',
+      imageLabel: 'Conversational AI',
+      link_github: 'https://github.com/Swanand-Wagh/Socraitive',
+      stacks: [
+        'Next.js',
+        'TypeScript',
+        'OpenAI',
+        'TailwindCSS',
+        'ShadCN',
+        'Docker',
+      ],
+      content: '',
+      is_show: true,
+      is_featured: false,
+      updated_at: new Date(),
+    },
+    {
       title: '3D Tower Builder',
       slug: '3d-tower-builder',
       category: 'Games',
       description:
         'The game typically involves stacking blocks over each other, aiming to create the tallest tower possible without it collapsing.',
-      image: '/images/projects/towerbuilder.jpg',
+      image: '/images/projects/covers/tower-builder.webp',
+      imageLabel: 'Game development',
       link_demo: 'https://swanand-wagh.github.io/3D-Tower-Builder/',
       link_github: 'https://github.com/Swanand-Wagh/3D-Tower-Builder',
       stacks: ['Unity3D', 'C#'],
@@ -146,7 +124,8 @@ export const PROJECTSLIST: ProjectsProps = {
       category: 'Research',
       description:
         'Shot Boundary Detection System using Twin-comparison based approach, detecting cuts and gradual transitions in a video.',
-      image: '/images/projects/shotboundarysystem.jpg',
+      image: '/images/projects/covers/shot-boundaries.webp',
+      imageLabel: 'Video analysis',
       link_github: 'https://github.com/Swanand-Wagh/Shot-Boundary-System',
       stacks: ['React.js', 'JavaScript', 'Python', 'CSS', 'HTML5'],
       content: '',
@@ -160,7 +139,8 @@ export const PROJECTSLIST: ProjectsProps = {
       category: 'Research',
       description:
         'The system retrieves images using the Relevance Feedback, Color Code, and Intensity algorithms.',
-      image: '/images/projects/cbir.jpg',
+      image: '/images/projects/covers/image-retrieval.webp',
+      imageLabel: 'Visual search',
       link_github: 'https://github.com/Swanand-Wagh/Image-Retrieval-System',
       stacks: ['React.js', 'JavaScript', 'CSS', 'HTML5'],
       content: '',
@@ -174,7 +154,8 @@ export const PROJECTSLIST: ProjectsProps = {
       category: 'Products',
       description:
         'Blockchain based Fundraising System to enhance security & transparency for NGOs and volunteers.',
-      image: '/images/projects/charitydao.jpg',
+      image: '/images/projects/covers/charity-dao.webp',
+      imageLabel: 'Fundraising',
       link_github: 'https://github.com/Swanand-Wagh/Alias-Charity-DAO',
       stacks: ['React.js', 'JavaScript', 'Solidity', 'IPFS', 'CSS', 'HTML5'],
       content: '',
@@ -188,7 +169,8 @@ export const PROJECTSLIST: ProjectsProps = {
       category: 'Websites',
       description:
         'A covid19 cases tracking web-app built using ReactJs. Disease.sh api used to fetch real-time data',
-      image: '/images/projects/covidtracker.jpg',
+      image: '/images/projects/covers/covid-tracker.webp',
+      imageLabel: 'Public health data',
       link_demo: 'https://alias-covid-tracker.web.app/',
       link_github: 'https://github.com/Swanand-Wagh/Alias-Covid-Tracker',
       stacks: ['React.js', 'JavaScript', 'CSS', 'HTML5'],

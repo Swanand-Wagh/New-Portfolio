@@ -1,5 +1,5 @@
 import { GetStaticPaths, GetStaticProps, NextPage } from 'next';
-import { NextSeo } from 'next-seo';
+import PageSeo from '@/common/components/elements/PageSeo';
 
 import Container from '@/common/components/elements/Container';
 import { BlogDetailProps } from '@/common/types/blog';
@@ -13,7 +13,18 @@ interface BlogDetailPageProps {
 const BlogDetailPage: NextPage<BlogDetailPageProps> = ({ blog }) => {
   return (
     <>
-      <NextSeo title={blog.title} description={blog.excerpt} />
+      <PageSeo
+        path={`/blogs/${blog.slug}`}
+        title={blog.title}
+        description={blog.excerpt}
+        published={blog.date}
+        image={blog.shareImage}
+        imageAlt={
+          blog.shareImage
+            ? `${blog.title}, an essay by Swanand Wagh`
+            : undefined
+        }
+      />
       <Container>
         <BlogDetail {...blog} />
       </Container>

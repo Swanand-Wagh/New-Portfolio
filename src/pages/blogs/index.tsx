@@ -1,5 +1,5 @@
 import { GetStaticProps, NextPage } from 'next';
-import { NextSeo } from 'next-seo';
+import PageSeo from '@/common/components/elements/PageSeo';
 
 import Container from '@/common/components/elements/Container';
 import PageHeading from '@/common/components/elements/PageHeading';
@@ -18,7 +18,11 @@ interface BlogPageProps {
 const BlogPage: NextPage<BlogPageProps> = ({ blogs }) => {
   return (
     <>
-      <NextSeo title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
+      <PageSeo
+        path='/blogs'
+        title={PAGE_TITLE}
+        description={PAGE_DESCRIPTION}
+      />
       <Container>
         <PageHeading title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
         <h2 className='sr-only'>Essays</h2>

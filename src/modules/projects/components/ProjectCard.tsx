@@ -8,7 +8,7 @@ const ProjectCard = ({
   slug,
   description,
   image,
-  cover,
+  imageLabel,
   study,
   link_demo,
   link_github,
@@ -24,7 +24,7 @@ const ProjectCard = ({
   return (
     <article className='work-card'>
       <Link
-        className={'work-link' + (cover ? ' with-cover' : '')}
+        className='work-link'
         href={href || '/projects'}
         target={study ? undefined : '_blank'}
         rel={study ? undefined : 'noreferrer'}
@@ -36,25 +36,20 @@ const ProjectCard = ({
       >
         <div className='work-image'>
           <Image
-            src={cover || image}
+            src={image}
             alt=''
             fill
             priority={priority}
             sizes='(max-width: 700px) calc(100vw - 40px), (max-width: 1232px) calc(50vw - 44px), 560px'
           />
-          {cover && (
-            <div className='work-art-copy'>
-              <span className='work-kind'>
-                {slug === 'stuut' ? 'Voice engineering' : 'Natural sciences'}
-              </span>
-              <h3>{title}</h3>
-            </div>
-          )}
+          <div className='work-art-copy'>
+            <span className='work-kind'>{imageLabel}</span>
+            <h3>{title}</h3>
+          </div>
           <span className='work-arrow'>
             <FiArrowUpRight aria-hidden />
           </span>
         </div>
-        {!cover && <h3 className='work-title'>{title}</h3>}
       </Link>
       <div className='work-info'>
         <span className='meta'>

@@ -1,4 +1,4 @@
-import { NextSeo } from 'next-seo';
+import PageSeo from '@/common/components/elements/PageSeo';
 
 import Container from '@/common/components/elements/Container';
 import PageHeading from '@/common/components/elements/PageHeading';
@@ -10,9 +10,9 @@ export default function ProjectsPage() {
     'Products, research, and experiments I’ve built on my own and with teams.';
   return (
     <>
-      <NextSeo title='Work' description={description} />
+      <PageSeo path='/projects' title='Projects' description={description} />
       <Container>
-        <PageHeading title='Work' description={description} />
+        <PageHeading title='Projects' description={description} />
         <Projects projects={PROJECTSLIST.projects} />
       </Container>
     </>

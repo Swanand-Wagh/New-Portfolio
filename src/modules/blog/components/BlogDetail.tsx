@@ -11,7 +11,7 @@ const BlogDetail = ({
   reading_time,
   tags,
 }: BlogDetailProps) => (
-  <article className='reading-column'>
+  <article key={title} className='reading-column'>
     <header className='article-header'>
       <Link className='text-link' href='/blogs'>
         <FiArrowLeft /> All writing

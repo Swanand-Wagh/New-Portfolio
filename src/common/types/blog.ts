@@ -3,6 +3,7 @@ export interface BlogFrontMatterProps {
   date: string;
   excerpt: string;
   image?: string;
+  shareImage?: string;
   tags: string[];
   is_show: boolean;
 }

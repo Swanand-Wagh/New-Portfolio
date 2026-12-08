@@ -2,9 +2,11 @@ export interface ProjectItemProps {
   title: string;
   slug: string;
   category: 'Products' | 'Research' | 'Websites' | 'Games';
-  cover?: string;
+  imageLabel: string;
   study?: {
     role: string;
+    image?: string;
+    shareImage?: string;
     sections: { title: string; body: string }[];
     essay?: { title: string; href: string };
   };

@@ -1,5 +1,5 @@
 import { NextPage } from 'next';
-import { NextSeo } from 'next-seo';
+import PageSeo from '@/common/components/elements/PageSeo';
 
 import Container from '@/common/components/elements/Container';
 import PageHeading from '@/common/components/elements/PageHeading';
@@ -12,7 +12,11 @@ const PAGE_DESCRIPTION =
 const AboutPage: NextPage = () => {
   return (
     <>
-      <NextSeo title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
+      <PageSeo
+        path='/about'
+        title={PAGE_TITLE}
+        description={PAGE_DESCRIPTION}
+      />
       <Container>
         <PageHeading title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
         <About />

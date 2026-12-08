@@ -18,7 +18,11 @@ const Projects = ({ projects }: { projects: ProjectItemProps[] }) => {
   return (
     <>
       <div className='filter-bar'>
-        <div className='filter-options' role='group' aria-label='Filter work'>
+        <div
+          className='filter-options'
+          role='group'
+          aria-label='Filter projects'
+        >
           {categories.map((item) => (
             <button
               key={item}
@@ -35,7 +39,7 @@ const Projects = ({ projects }: { projects: ProjectItemProps[] }) => {
         </span>
       </div>
       <h2 className='sr-only'>Projects</h2>
-      <div className='project-grid'>
+      <div className='project-grid' key={category}>
         {shown.map((project, index) => (
           <ProjectCard key={project.slug} {...project} priority={index === 0} />
         ))}

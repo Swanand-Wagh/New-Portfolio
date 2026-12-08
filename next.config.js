@@ -12,6 +12,15 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  async redirects() {
+    return [
+      {
+        source: '/projects/stuut',
+        destination: '/about?tab=career',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

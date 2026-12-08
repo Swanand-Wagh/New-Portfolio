@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { NextSeo } from 'next-seo';
 import { FiArrowLeft } from 'react-icons/fi';
 import Container from '@/common/components/elements/Container';
 import PageHeading from '@/common/components/elements/PageHeading';
@@ -6,6 +7,7 @@ import PageHeading from '@/common/components/elements/PageHeading';
 export default function NotFound() {
   return (
     <Container>
+      <NextSeo title='Page not found | Swanand Wagh' noindex />
       <div className='not-found'>
         <p className='meta'>404</p>
         <PageHeading

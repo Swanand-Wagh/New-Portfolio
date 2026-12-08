@@ -15,7 +15,7 @@ import { editorialSerif, jakartaSans } from '@/common/styles/fonts';
 
 const navigation = [
   { href: '/', label: 'Home' },
-  { href: '/projects', label: 'Work' },
+  { href: '/projects', label: 'Projects' },
   { href: '/blogs', label: 'Writing' },
   { href: '/about', label: 'About' },
   { href: '/dashboard', label: 'Activity' },

@@ -10,7 +10,7 @@ import ProjectCard from '@/modules/projects/components/ProjectCard';
 
 const Home = ({ blogs }: { blogs: BlogItemProps[] }) => {
   const selected = PROJECTSLIST.projects.filter(
-    ({ is_show, slug }) => is_show && ['stuut', 'entomon'].includes(slug),
+    ({ is_show, is_featured }) => is_show && is_featured,
   );
   return (
     <div className='site-width'>
@@ -33,7 +33,7 @@ const Home = ({ blogs }: { blogs: BlogItemProps[] }) => {
           </p>
           <div className='hero-actions'>
             <Link className='primary-link' href='/projects'>
-              Explore my work <FiArrowRight />
+              Explore my projects <FiArrowRight />
             </Link>
             <Link className='text-link' href='/blogs'>
               Read my writing <FiArrowRight />
@@ -57,10 +57,10 @@ const Home = ({ blogs }: { blogs: BlogItemProps[] }) => {
           </figcaption>
         </figure>
       </section>
-      <section className='home-section' aria-labelledby='selected-work'>
+      <section className='home-section' aria-labelledby='selected-projects'>
         <div className='section-heading'>
-          <h2 id='selected-work'>
-            Selected <em>work</em>
+          <h2 id='selected-projects'>
+            Selected <em>projects</em>
           </h2>
           <Link className='text-link' href='/projects'>
             All projects <FiArrowRight />

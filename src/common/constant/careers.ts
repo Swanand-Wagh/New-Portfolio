@@ -13,7 +13,8 @@ export const CAREERS: CareerProps[] = [
     industry: 'ai-finance',
     link: 'https://stuut.ai/',
     responsibilities: [
-      'Build voice agents that resolve invoice issues and internal tools for the marketing team.',
+      'Build voice agents that help finance teams resolve invoice issues.',
+      'Pitched a competitor insights bot to the head of marketing and delivered it two weeks later. That first tool grew into six or seven projects for the team.',
     ],
   },
   {

@@ -1,7 +1,7 @@
 import { GetStaticPaths, GetStaticProps } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { NextSeo } from 'next-seo';
+import PageSeo from '@/common/components/elements/PageSeo';
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
 import Container from '@/common/components/elements/Container';
 import { PROJECTSLIST } from '@/common/constant/projects';
@@ -9,19 +9,25 @@ import { ProjectItemProps } from '@/common/types/projects';
 
 type StudyProject = Pick<
   ProjectItemProps,
-  'title' | 'description' | 'stacks' | 'link_demo' | 'link_github'
+  'title' | 'slug' | 'description' | 'stacks' | 'link_demo' | 'link_github'
 > &
-  Required<Pick<ProjectItemProps, 'cover' | 'study'>>;
+  Required<Pick<ProjectItemProps, 'study'>> & { cover: string };
 
 export default function ProjectStudy({ project }: { project: StudyProject }) {
   const { title, description, cover, study, stacks, link_demo, link_github } =
     project;
   return (
     <>
-      <NextSeo title={title} description={description} />
+      <PageSeo
+        path={`/projects/${project.slug}`}
+        title={title}
+        description={description}
+        image={study.shareImage}
+        imageAlt={study.shareImage ? `${title} project preview` : undefined}
+      />
       <Container>
         <Link className='text-link study-back' href='/projects'>
-          <FiArrowLeft /> All work
+          <FiArrowLeft /> All projects
         </Link>
         <header className='study-header'>
           <div className='page-heading'>
@@ -101,14 +107,14 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     (item) => item.is_show && item.slug === params?.slug,
   );
   if (!p?.study) return { notFound: true };
-  const { title, description, cover, study, stacks, link_demo, link_github } =
-    p;
+  const { title, slug, description, study, stacks, link_demo, link_github } = p;
   return {
     props: {
       project: {
         title,
         description,
-        cover: cover || p.image,
+        slug,
+        cover: study.image || p.image,
         study,
         stacks,
         ...(link_demo && { link_demo }),

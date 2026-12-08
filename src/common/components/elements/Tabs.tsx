@@ -1,12 +1,19 @@
-import { KeyboardEvent, ReactNode, useId, useRef, useState } from 'react';
+import { KeyboardEvent, ReactNode, useId, useRef } from 'react';
 
 interface TabProps {
   label: ReactNode;
   children: ReactNode;
 }
 
-export const Tabs = ({ tabs }: { tabs: TabProps[] }) => {
-  const [active, setActive] = useState(0);
+export const Tabs = ({
+  tabs,
+  active,
+  onSelect,
+}: {
+  tabs: TabProps[];
+  active: number;
+  onSelect: (index: number) => void;
+}) => {
   const id = useId();
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
   const navigate = (event: KeyboardEvent, index: number) => {
@@ -18,7 +25,7 @@ export const Tabs = ({ tabs }: { tabs: TabProps[] }) => {
     };
     if (!(event.key in targets)) return;
     event.preventDefault();
-    setActive(targets[event.key]);
+    onSelect(targets[event.key]);
     buttons.current[targets[event.key]]?.focus();
   };
   return (
@@ -36,7 +43,7 @@ export const Tabs = ({ tabs }: { tabs: TabProps[] }) => {
             aria-controls={`${id}-panel-${i}`}
             aria-selected={i === active}
             tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
+            onClick={() => onSelect(i)}
             onKeyDown={(e) => navigate(e, i)}
           >
             {tab.label}
