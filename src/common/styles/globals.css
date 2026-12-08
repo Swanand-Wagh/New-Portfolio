@@ -1386,3 +1386,54 @@ button {
     }
   }
 }
+
+.calendar-chart,
+.calendar-days {
+  display: grid;
+  gap: 3px;
+}
+.calendar-chart {
+  grid-template-columns: repeat(var(--year-weeks), minmax(0, 1fr));
+}
+.calendar-band {
+  display: contents;
+}
+.calendar-week {
+  min-width: 0;
+}
+.calendar-month {
+  display: block;
+  height: 18px;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 10px;
+}
+.calendar-band:last-child .calendar-week:last-child .calendar-month {
+  display: flex;
+  justify-content: flex-end;
+}
+.calendar-days {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+}
+.calendar-day {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 2px;
+}
+.resume-document {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+@media (max-width: 700px) {
+  .calendar-chart {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .calendar-band {
+    display: grid;
+    grid-template-columns: repeat(var(--band-weeks), minmax(0, 1fr));
+    gap: 3px;
+  }
+}

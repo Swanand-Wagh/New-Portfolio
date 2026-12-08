@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import type { CSSProperties } from 'react';
 
 interface ContributionDay {
   contributionCount: number;
@@ -57,11 +57,6 @@ export const getLevel = (
 const ContributionCalendar = ({ data }: ContributionCalendarProps) => {
   const { weeks, months, colors } = data || {};
 
-  const monthLabels = useMemo(() => {
-    if (!months) return [];
-    return months.map((month) => month.name);
-  }, [months]);
-
   if (!weeks?.length) {
     return (
       <p className='text-sm text-neutral-500'>
@@ -70,47 +65,73 @@ const ContributionCalendar = ({ data }: ContributionCalendarProps) => {
     );
   }
 
-  return (
-    <div className='animate-fade-in space-y-2'>
-      <div
-        className='overflow-x-auto'
-        role='region'
-        aria-label='Daily GitHub contributions'
-        tabIndex={0}
-      >
-        <div className='inline-flex flex-col gap-1'>
-          {/* No gap here: each label is already exactly totalWeeks * the 13px
-              column pitch (10px cell + 3px gap). Adding a flex gap on top
-              stacked 3px per month, drifting the labels ~3 columns right of
-              the data they name by the end of the year. */}
-          <div className='flex pl-0'>
-            {monthLabels.map((name, i) => (
-              <span
-                key={i}
-                className='shrink-0 text-[10px] text-[var(--muted)]'
-                style={{
-                  width: `${(months[i]?.totalWeeks || 4) * 13}px`,
-                }}
-              >
-                {name.slice(0, 3)}
-              </span>
-            ))}
-          </div>
+  // Wrap at the month boundary closest to midyear so phone labels stay with their weeks.
+  const midpoint = weeks.length / 2;
+  const firstOfMonth = (index: number) =>
+    index === 0 ||
+    weeks[index].firstDay.slice(0, 7) !== weeks[index - 1].firstDay.slice(0, 7);
+  const split = weeks.reduce(
+    (nearest, _, index) =>
+      firstOfMonth(index) &&
+      Math.abs(index - midpoint) < Math.abs(nearest - midpoint)
+        ? index
+        : nearest,
+    0,
+  );
+  const bands = split ? [weeks.slice(0, split), weeks.slice(split)] : [weeks];
+  const monthNames = new Map(
+    months?.map((month) => [
+      month.firstDay.slice(0, 7),
+      month.name.slice(0, 3),
+    ]),
+  );
 
-          <div className='flex gap-[3px]'>
-            {weeks.map((week, wi) => (
-              <div key={wi} className='flex flex-col gap-[3px]'>
-                {week.contributionDays.map((day) => (
-                  <div
-                    key={day.date}
-                    className={`h-[10px] w-[10px] rounded-[2px] ${LEVELS[getLevel(day, colors)]}`}
-                    title={`${day.date}: ${day.contributionCount} contributions`}
-                  />
-                ))}
-              </div>
-            ))}
+  return (
+    <div className='space-y-2'>
+      <div
+        className='calendar-chart'
+        role='group'
+        aria-label='Daily GitHub contributions'
+        style={
+          {
+            '--year-weeks': weeks.length,
+            '--band-weeks': Math.max(...bands.map((band) => band.length)),
+          } as CSSProperties
+        }
+      >
+        {bands.map((band) => (
+          <div className='calendar-band' key={band[0].firstDay}>
+            {band.map((week, index) => {
+              const month = week.firstDay.slice(0, 7);
+              const startsMonth =
+                index === 0 || month !== band[index - 1].firstDay.slice(0, 7);
+              return (
+                <div className='calendar-week' key={week.firstDay}>
+                  <span className='calendar-month'>
+                    {startsMonth && monthNames.get(month)}
+                  </span>
+                  <div className='calendar-days'>
+                    {week.contributionDays.map((day, i) => (
+                      <div
+                        key={day.date}
+                        className={`calendar-day ${LEVELS[getLevel(day, colors)]}`}
+                        style={
+                          i === 0
+                            ? {
+                                gridRowStart:
+                                  new Date(day.date).getUTCDay() + 1,
+                              }
+                            : undefined
+                        }
+                        title={`${day.date}: ${day.contributionCount} contributions`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        </div>
+        ))}
       </div>
 
       <div className='flex items-center gap-2 text-[10px] text-[var(--muted)]'>

@@ -1,27 +1,25 @@
-import Link from 'next/link';
-import { LuDownload as DownloadIcon } from 'react-icons/lu';
-import GoogleDocsEmbed from '@/common/components/elements/GoogleDocsEmbed';
+import { FiArrowUpRight } from 'react-icons/fi';
+import { resumeUrl } from '@/common/constant/resume';
 
-const Resume = () => {
-  const RESUME_URL =
-    'https://docs.google.com/document/d/1QmKc1R3tqQj6dQCj1Wl5QzPb3tO3NDiDg2soOhnLEqc/edit?usp=sharing';
-
+export default function Resume() {
   return (
     <div className='space-y-5'>
-      <Link
-        href={RESUME_URL}
+      <a
+        href={resumeUrl}
         target='_blank'
-        passHref
-        className='flex w-fit items-center gap-2 rounded-lg border border-neutral-400 px-4 py-2.5 text-sm text-neutral-600 transition-all duration-300 hover:gap-3 hover:border-neutral-500 hover:text-neutral-700 dark:border-neutral-600 dark:bg-neutral-900 dark:text-neutral-400 hover:dark:border-neutral-300 hover:dark:text-neutral-300'
+        rel='noreferrer'
+        className='text-link'
         data-umami-event='Open résumé'
       >
-        <DownloadIcon />
-        <span>Open résumé</span>
-      </Link>
-
-      <GoogleDocsEmbed src={RESUME_URL} />
+        Open résumé <FiArrowUpRight aria-hidden />
+      </a>
+      <iframe
+        src='/api/resume'
+        title='Swanand Wagh’s résumé'
+        width='100%'
+        height='800'
+        className='resume-document'
+      />
     </div>
   );
-};
-
-export default Resume;
+}
