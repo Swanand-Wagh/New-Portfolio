@@ -1437,3 +1437,29 @@ button {
     gap: 3px;
   }
 }
+
+/* Reserve the grid and legend while the contribution calendar loads. */
+.calendar-placeholder {
+  padding-bottom: 23px;
+}
+.calendar-placeholder i {
+  display: block;
+  box-sizing: content-box;
+  aspect-ratio: 53 / 7;
+  padding-top: 15px;
+  background: var(--surface);
+  border-radius: 2px;
+}
+.calendar-placeholder i + i {
+  display: none;
+}
+@media (max-width: 700px) {
+  .calendar-placeholder i {
+    aspect-ratio: 27 / 7;
+    padding-top: 16px;
+  }
+  .calendar-placeholder i + i {
+    display: block;
+    margin-top: 15px;
+  }
+}

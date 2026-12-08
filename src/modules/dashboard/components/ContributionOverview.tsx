@@ -1,5 +1,5 @@
 interface ContributionOverviewProps {
-  data: {
+  data?: {
     totalContributions: number;
     weeks: {
       contributionDays: {
@@ -51,7 +51,7 @@ const ContributionOverview = ({ data }: ContributionOverviewProps) => {
         <div key={stat.label}>
           <dt>{stat.label}</dt>
           <dd>
-            {stat.value.toLocaleString('en-US')}
+            {data ? stat.value.toLocaleString('en-US') : '…'}
             {stat.suffix && <small>{stat.suffix}</small>}
           </dd>
         </div>

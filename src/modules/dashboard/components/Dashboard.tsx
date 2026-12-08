@@ -31,12 +31,17 @@ const Dashboard = () => {
             GitHub profile <FiArrowUpRight />
           </a>
         </header>
-        {isLoading ? (
-          <LoadingSkeleton />
-        ) : contributionCalendar ? (
-          <div className='space-y-4'>
+        {isLoading || contributionCalendar ? (
+          <div className='space-y-4' aria-busy={isLoading}>
             <ContributionOverview data={contributionCalendar} />
-            <ContributionCalendar data={contributionCalendar} />
+            {contributionCalendar ? (
+              <ContributionCalendar data={contributionCalendar} />
+            ) : (
+              <div className='calendar-placeholder' aria-hidden='true'>
+                <i />
+                <i />
+              </div>
+            )}
           </div>
         ) : (
           <div className='rounded-xl border border-dashed border-neutral-300 px-6 py-10 text-center dark:border-neutral-700'>
@@ -49,19 +54,5 @@ const Dashboard = () => {
     </div>
   );
 };
-
-const LoadingSkeleton = () => (
-  <div className='space-y-3'>
-    <div className='grid grid-cols-2 gap-3 sm:grid-cols-4'>
-      {Array.from({ length: 4 }).map((_, i) => (
-        <div
-          key={i}
-          className='h-16 animate-pulse rounded-xl bg-neutral-200 dark:bg-neutral-800'
-        />
-      ))}
-    </div>
-    <div className='h-32 animate-pulse rounded-xl bg-neutral-200 dark:bg-neutral-800' />
-  </div>
-);
 
 export default Dashboard;
