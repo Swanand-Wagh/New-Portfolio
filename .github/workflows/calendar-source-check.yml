@@ -1,0 +1,32 @@
+name: Check hosted contribution source
+on:
+  push:
+    branches: [calendar-hosted-source-check]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compare hosted API groups with known daily counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          owner=json.loads(Path("src/data/github-calendar.json").read_text())
+          target={d["date"]:(d["contributionCount"],d["level"]) for w in owner["weeks"] for d in w["contributionDays"] if d["date"] < owner["asOf"]}
+          query="""query($from:DateTime,$to:DateTime){user(login:"Swanand-Wagh"){contributionsCollection(from:$from,to:$to){startedAt endedAt restrictedContributionsCount contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}"""
+          for label,options in [('default',[]),('timezone',['-H','Time-Zone: America/Los_Angeles']),('range',['-H','Time-Zone: America/Los_Angeles','-f','from=2025-12-09T08:00:00Z','-f','to=2026-12-09T07:59:59Z'])]:
+              p=subprocess.run(['gh','api','graphql','-f','query='+query]+options,capture_output=True,text=True)
+              if p.returncode:print(label,p.stderr[:160]);continue
+              collection=json.loads(p.stdout)['data']['user']['contributionsCollection']
+              c=collection['contributionCalendar']
+              levels=['NONE','FIRST_QUARTILE','SECOND_QUARTILE','THIRD_QUARTILE','FOURTH_QUARTILE']
+              days={d['date']:(d['contributionCount'],levels.index(d['contributionLevel'])) for w in c['weeks'] for d in w['contributionDays']}
+              overlap=sorted(set(days)&set(target));print(label,c['totalContributions'],collection['startedAt'],collection['endedAt'],'overlap',len(overlap),'count mismatches',sum(days[d][0]!=target[d][0] for d in overlap),'shade mismatches',sum(days[d][1]!=target[d][1] for d in overlap))
+          PY
