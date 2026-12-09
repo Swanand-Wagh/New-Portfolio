@@ -1,6 +1,12 @@
 import { type DefaultTreeAdapterMap, parseFragment } from 'parse5';
 
-import { CONTRIBUTION_COLORS } from '../common/constant/github';
+const CONTRIBUTION_COLORS = [
+  '#eff2f5',
+  '#aceebb',
+  '#4ac26b',
+  '#2da44e',
+  '#116329',
+];
 
 type HtmlNode = DefaultTreeAdapterMap['node'];
 

@@ -31,3 +31,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated from the GitHub profile, with one line per week.
+src/data/github-calendar.json

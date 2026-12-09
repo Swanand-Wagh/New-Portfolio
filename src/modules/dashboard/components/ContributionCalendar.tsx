@@ -21,6 +21,7 @@ interface ContributionMonth {
 
 interface ContributionCalendarProps {
   data: {
+    asOf?: string;
     weeks: ContributionWeek[];
     months: ContributionMonth[];
     colors: string[];
@@ -135,6 +136,17 @@ const ContributionCalendar = ({ data }: ContributionCalendarProps) => {
           <div key={i} className={`h-[10px] w-[10px] rounded-[2px] ${cls}`} />
         ))}
         <span>More</span>
+        {data.asOf && (
+          <time className='ml-auto' dateTime={data.asOf}>
+            As of{' '}
+            {new Intl.DateTimeFormat('en-US', {
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
+              timeZone: 'UTC',
+            }).format(new Date(data.asOf))}
+          </time>
+        )}
       </div>
     </div>
   );

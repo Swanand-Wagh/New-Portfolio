@@ -1,32 +1,20 @@
-import { NextApiRequest, NextApiResponse } from 'next';
+import type { NextApiRequest, NextApiResponse } from 'next';
 
-import { getGithubUser } from '@/services/github';
+import calendar from '@/data/github-calendar.json';
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse,
-) {
-  const queryParams = req.query;
-
-  let type = '';
-
-  if (typeof queryParams.type === 'string') {
-    type = queryParams.type;
-  } else if (Array.isArray(queryParams.type)) {
-    type = queryParams.type[0];
-  }
-
-  const response = await getGithubUser(type);
-
-  if (response.error) {
-    console.error(`[api/github] ${response.status}: ${response.error}`);
-    return res.status(response.status).json({ error: response.error });
+export default function handler(req: NextApiRequest, res: NextApiResponse) {
+  const type = Array.isArray(req.query.type)
+    ? req.query.type[0]
+    : req.query.type;
+  if (type !== 'personal') {
+    return res.status(400).json({ error: 'Invalid GitHub account type' });
   }
 
   res.setHeader(
     'Cache-Control',
     'public, s-maxage=900, stale-while-revalidate=3600',
   );
-
-  return res.status(200).json(response.data);
+  return res
+    .status(200)
+    .json({ contributionsCollection: { contributionCalendar: calendar } });
 }
