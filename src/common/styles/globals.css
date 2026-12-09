@@ -1416,6 +1416,10 @@ button {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: repeat(7, 1fr);
 }
+.dark .calendar-empty {
+  background-color: var(--surface);
+  box-shadow: inset 0 0 0 1px #656b65;
+}
 .calendar-day {
   width: 100%;
   aspect-ratio: 1;

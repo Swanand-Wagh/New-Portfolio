@@ -34,27 +34,37 @@ function readCalendar() {
 }
 
 async function capture() {
-  const windowId = appleScript(
+  const [windowId, tabId] = appleScript(
     `on run argv
-    tell application "Brave Browser"
-      set w to make new window
-      set URL of active tab of w to item 1 of argv
-      return id of w
-    end tell
-  end run`,
+      tell application "Brave Browser"
+        if exists (first window whose mode is "normal") then
+          set w to first window whose mode is "normal"
+          set previousIndex to active tab index of w
+          set t to make new tab at end of tabs of w with properties {URL:item 1 of argv}
+          if (id of active tab of w) is (id of t) then set active tab index of w to previousIndex
+        else
+          set w to make new window
+          set t to active tab of w
+          set URL of t to item 1 of argv
+        end if
+        return (id of w as text) & "," & (id of t as text)
+      end tell
+    end run`,
     profile,
-  );
+  ).split(',');
   try {
     for (let attempt = 0; attempt < 40; attempt++) {
       const html = appleScript(
         `on run argv
         tell application "Brave Browser"
-          set t to active tab of window id (item 1 of argv as integer)
-          if URL of t is not item 2 of argv then return ""
-          return execute t javascript (item 3 of argv)
+          set w to window id (item 1 of argv as integer)
+          set t to tab id (item 2 of argv as integer) of w
+          if URL of t is not item 3 of argv then return ""
+          return execute t javascript (item 4 of argv)
         end tell
       end run`,
         windowId,
+        tabId,
         profile,
         `(${readCalendar.toString()})()`,
       );
@@ -78,11 +88,15 @@ async function capture() {
       tell application "Brave Browser"
         if exists window id (item 1 of argv as integer) then
           set w to window id (item 1 of argv as integer)
-          if (count of tabs of w) is 1 and URL of active tab of w is item 2 of argv then close w
+          if exists tab id (item 2 of argv as integer) of w then
+            set t to tab id (item 2 of argv as integer) of w
+            if URL of t is item 3 of argv then close t
+          end if
         end if
       end tell
     end run`,
       windowId,
+      tabId,
       profile,
     );
   }

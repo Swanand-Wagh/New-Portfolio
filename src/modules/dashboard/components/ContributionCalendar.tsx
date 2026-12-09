@@ -28,9 +28,9 @@ interface ContributionCalendarProps {
   };
 }
 
-// Default contribution colors from GitHub's light and dark profile themes.
+// Keep GitHub's four activity shades. Empty days get an outline on the dark page.
 const LEVELS = [
-  'bg-[#eff2f5] dark:bg-[#151b23]',
+  'calendar-empty bg-[#eff2f5]',
   'bg-[#aceebb] dark:bg-[#033a16]',
   'bg-[#4ac26b] dark:bg-[#196c2e]',
   'bg-[#2da44e] dark:bg-[#2ea043]',
