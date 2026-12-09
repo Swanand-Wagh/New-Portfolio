@@ -4,6 +4,7 @@ interface ContributionDay {
   contributionCount: number;
   date: string;
   color: string;
+  level?: number;
 }
 
 interface ContributionWeek {
@@ -12,6 +13,7 @@ interface ContributionWeek {
 }
 
 interface ContributionMonth {
+  showLabel?: boolean;
   name: string;
   totalWeeks: number;
   firstDay: string;
@@ -25,28 +27,21 @@ interface ContributionCalendarProps {
   };
 }
 
-// GitHub's own green palettes, so the calendar matches github.com exactly
-// rather than approximating with Tailwind greens. The empty square keeps this
-// site's neutral instead of GitHub's blue-slate #161b22.
+// Default contribution colors from GitHub's light and dark profile themes.
 const LEVELS = [
-  'bg-[#ebedf0] dark:bg-[#262626]',
-  'bg-[#9be9a8] dark:bg-[#0e4429]',
-  'bg-[#40c463] dark:bg-[#006d32]',
-  'bg-[#30a14e] dark:bg-[#26a641]',
-  'bg-[#216e39] dark:bg-[#39d353]',
+  'bg-[#eff2f5] dark:bg-[#151b23]',
+  'bg-[#aceebb] dark:bg-[#033a16]',
+  'bg-[#4ac26b] dark:bg-[#196c2e]',
+  'bg-[#2da44e] dark:bg-[#2ea043]',
+  'bg-[#116329] dark:bg-[#56d364]',
 ];
 
-// GitHub already buckets every day relative to that year's own volume, so use
-// the colour it hands back instead of re-deriving from raw counts (fixed
-// thresholds flatten a normal year into one shade).
-//
-// `colors` holds only the FOUR non-empty shades — the empty square's colour is
-// not in it — so a hit at index i is level i+1, and an empty day misses and
-// falls through to 0.
 export const getLevel = (
-  day: Pick<ContributionDay, 'color' | 'contributionCount'>,
+  day: Pick<ContributionDay, 'color' | 'contributionCount' | 'level'>,
   colors: string[] | undefined,
 ): number => {
+  if (day.level !== undefined) return day.level;
+  // Cached responses from the previous API only carried colors.
   const index = colors?.indexOf(day.color) ?? -1;
   if (index >= 0) return index + 1;
   if (day.contributionCount === 0) return 0;
@@ -80,10 +75,9 @@ const ContributionCalendar = ({ data }: ContributionCalendarProps) => {
   );
   const bands = split ? [weeks.slice(0, split), weeks.slice(split)] : [weeks];
   const monthNames = new Map(
-    months?.map((month) => [
-      month.firstDay.slice(0, 7),
-      month.name.slice(0, 3),
-    ]),
+    months
+      ?.filter((month) => month.showLabel !== false)
+      .map((month) => [month.firstDay.slice(0, 7), month.name.slice(0, 3)]),
   );
 
   return (
@@ -114,6 +108,7 @@ const ContributionCalendar = ({ data }: ContributionCalendarProps) => {
                     {week.contributionDays.map((day, i) => (
                       <div
                         key={day.date}
+                        data-level={day.level}
                         className={`calendar-day ${LEVELS[getLevel(day, colors)]}`}
                         style={
                           i === 0

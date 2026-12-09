@@ -25,7 +25,7 @@ export default async function handler(
 
   res.setHeader(
     'Cache-Control',
-    'public, s-maxage=60, stale-while-revalidate=30',
+    'public, s-maxage=900, stale-while-revalidate=3600',
   );
 
   return res.status(200).json(response.data);

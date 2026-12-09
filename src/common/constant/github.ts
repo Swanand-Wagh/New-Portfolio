@@ -1,9 +1,10 @@
-export const GITHUB_ACCOUNTS = [
-  {
-    username: 'Swanand-Wagh',
-    token: process.env.GITHUB_READ_USER_TOKEN_PERSONAL,
-    endpoint: '/api/github?type=personal',
-    type: 'personal',
-    is_active: true,
-  },
+export const GITHUB_USERNAME = 'Swanand-Wagh';
+
+// The API also supplies light-theme colors for consumers of its original format.
+export const CONTRIBUTION_COLORS = [
+  '#eff2f5',
+  '#aceebb',
+  '#4ac26b',
+  '#2da44e',
+  '#116329',
 ];
